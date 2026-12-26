@@ -1,0 +1,10 @@
+{
+  "mmax": 20,
+  "dev0": 0.04,
+  "score_mean_lb_gap_pct": 58.86687282817728,
+  "tuned_on": [
+    "eil51",
+    "kroA100"
+  ],
+  "tuned_method": "RR[Rad|TD]"
+}

@@ -1,0 +1,54 @@
+#!/bin/bash
+# [SANITIZED SLURM TEMPLATE — replace <ACCOUNT>, <PARTITION>, <PROJECT_DIR>, <VENV_DIR>]
+#SBATCH -A <ACCOUNT>
+#SBATCH -p <PARTITION>
+#SBATCH -J tdtsp_tam
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 64
+#SBATCH --mem=200G
+#SBATCH --time=12:00:00
+#SBATCH --output=logs/%x_%j.out
+# ----------------------------------------------------------------------------
+# Makalenin geri kalan deneyleri, TEK dugumde, TEK klasorde (calisma/tam_c64), sirayla.
+# Sira bagimliliklara gore: supp, dev/test ham sonuclarini; std_bench ve real_and_alns
+# supp ciktilarini okuyor. Ayar (mmax=20, dev0=0.04) on kayittaki dondurulmus
+# tuned_params.json'dan gelir; tune asamasi yeniden kosulmaz.
+# Biten adim BITTI_<adim> dosyasi birakir ve yeniden verilince atlanir.
+#   sbatch Run_tam.sb
+# Not: td_rr_v2_supp.py ve td_rr_v2_std_bench.py 15, td_rr_v2_real_and_alns.py 12 isciyle
+# sabit (kodda yazili; dondurulmus kod degistirilmedi). Digerleri 64 isci.
+# ----------------------------------------------------------------------------
+source <PROJECT_DIR>/slurm/ortam_uhem.sh
+is_hazirla tam BITTI_HEPSI
+cp $UHEM_DIR/code/tuned_params.json . || { echo "HATA: tuned_params.json yok (gonder betigini yeniden calistir)"; exit 1; }
+echo "Dondurulmus ayar: $(tr -d '\n ' < tuned_params.json)"
+
+adim () {   # adim <ad> <komut...>
+  local AD=$1; shift
+  if [ -f "BITTI_$AD" ]; then echo "$(date '+%F %T') SKIP $AD"; return 0; fi
+  echo "$(date '+%F %T') BASLADI $AD: $*"
+  local T0=$(date +%s)
+  if "$@" > "$UHEM_DIR/logs/tam_${SLURM_JOB_ID}_${AD}.log" 2>&1; then
+    echo "$(( ($(date +%s)-T0)/60 )) dk" > "BITTI_$AD"
+    echo "$(date '+%F %T') TAMAM $AD ($(cat BITTI_$AD))"
+  else
+    echo "$(date '+%F %T') HATA $AD (log: logs/tam_${SLURM_JOB_ID}_${AD}.log)"; tail -5 "$UHEM_DIR/logs/tam_${SLURM_JOB_ID}_${AD}.log"
+  fi
+}
+
+adim selftest  python3 -u td_rr_v2.py --stage selftest
+adim dev       python3 -u td_rr_v2.py --stage dev   --workers $W
+adim test      python3 -u td_rr_v2.py --stage test  --workers $W
+adim alpha     python3 -u td_rr_v2.py --stage alpha --workers $W
+adim supp      python3 -u td_rr_v2_supp.py
+adim std_bench python3 -u td_rr_v2_std_bench.py
+adim real_alns python3 -u td_rr_v2_real_and_alns.py
+adim ext_mip   python3 -u td_rr_v2_ext_mip.py
+adim s11d      python3 -u td_rr_v2_q1_experiments.py --stage s11d --workers $W
+adim s11a      python3 -u td_rr_v2_q1_experiments.py --stage s11a --workers $W
+adim s11c      python3 -u td_rr_v2_q1_experiments.py --stage s11c --workers $W
+
+ls BITTI_* ; N=$(ls BITTI_* 2>/dev/null | wc -l)
+[ "$N" -eq 11 ] && touch BITTI_HEPSI && echo "HEPSI TAMAM"
+echo "BITTI $(date -Is)   verim: seff $SLURM_JOB_ID"

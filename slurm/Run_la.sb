@@ -1,0 +1,25 @@
+#!/bin/bash
+# [SANITIZED SLURM TEMPLATE — replace <ACCOUNT>, <PARTITION>, <PROJECT_DIR>, <VENV_DIR>]
+#SBATCH -A <ACCOUNT>
+#SBATCH -p <PARTITION>
+#SBATCH -J tdtsp_la
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 16                       # sinfo sonrasi dugumun cekirdek sayisina esitlenecek
+#SBATCH --mem=48G
+#SBATCH --time=08:00:00
+#SBATCH --output=logs/%x_%j.out
+# ----------------------------------------------------------------------------
+# Los Angeles on-kayitli protokol (OSF rxsp8), dondurulmus betik degistirilmeden.
+# LA-A (ana) + LA-B (9 hucreli stres testi). Yol agi kurulumu bellek ister.
+#   sbatch Run_la.sb
+# ----------------------------------------------------------------------------
+set -e
+source <PROJECT_DIR>/slurm/ortam_uhem.sh
+is_hazirla la results_la_stress_summary.csv
+ZIP=<PROJECT_DIR>/data/socal_roads_only.zip
+[ -f "$ZIP" ] || { echo "HATA: $ZIP yok (setup_uhem_tdtsp.sh calisti mi?)"; exit 1; }
+echo ">> python3 td_rr_v2_la_out_of_sample.py --osm-zip $ZIP --workers $W"
+python3 -u td_rr_v2_la_out_of_sample.py --osm-zip "$ZIP" --workers "$W"
+echo ">> Uretilen dosyalar:"; ls -la results_la_* || true
+echo ">> Verim: seff $SLURM_JOB_ID"

@@ -1,0 +1,22 @@
+is: tam  job: 582230  dugum: a110  tarih: 2026-12-05T13:10:23+03:00
+kuyruk: gpu2dq  istenen cekirdek: 64  ise ayrilan (affinity): 64  dugum toplam: 64
+CPU(s):              64
+Thread(s) per core:  1
+Core(s) per socket:  32
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz
+CPU MHz:             800.000
+CPU max MHz:         3600.0000
+CPU min MHz:         800.0000
+              total        used        free      shared  buff/cache   available
+Mem:            503           1         501           0           0         499
+Python 3.11.6
+numpy 2.4.6 scipy 1.17.1 numba 0.68.1 pandas 3.1.2
+dba6752098293074159cf1c08b30bfe234678849166391bfce2c659e6ee5a813  td_rr_v2_ext_mip.py
+61b0780c0a27e213d6b83bb451174e1e109f6edd1f135d9ba920767691eb1a96  td_rr_v2_la_out_of_sample.py
+085b1776fbc6490f442ee22d5c0fe7dd1881ed5047e028cbea053cfef1970ec2  td_rr_v2.py
+a17edc5f0b7f03a8d13a6abc81128799ba44723c2057be5e6441a4291c3da5fd  td_rr_v2_q1_experiments.py
+8077a9f4d741b4facb95a9e520a87edca9577cb11dbbc7041d51e52fdde8593e  td_rr_v2_q1_roadnet.py
+7c75080cb2bc24d98618a6fbb19c66529136fe09401c7aace0bfef5eb38985cb  td_rr_v2_real_and_alns.py
+b4ec0909a67027a68da99aaaaacc8dc7dfa66dea7ba4576b76a0d0468b8dbd7f  td_rr_v2_std_bench.py
+bbed07559c6b50e11b43c5d8f634a3c8df2d791df817a2cec920158c549563b7  td_rr_v2_supp.py

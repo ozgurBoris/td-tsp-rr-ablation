@@ -1,0 +1,33 @@
+#!/bin/bash
+# [SANITIZED SLURM TEMPLATE — replace <ACCOUNT>, <PARTITION>, <PROJECT_DIR>, <VENV_DIR>]
+#SBATCH -A <ACCOUNT>
+#SBATCH -p <PARTITION>
+#SBATCH -J tdtsp_ist
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 16                       # sinfo sonrasi dugumun cekirdek sayisina esitlenecek
+#SBATCH --mem=16G
+#SBATCH --time=04:00:00
+#SBATCH --output=logs/%x_%j.out
+# ----------------------------------------------------------------------------
+# Istanbul deneyleri (frozen code, unmodified). Asama arguman olarak:
+#   sbatch Run_istanbul.sb s11b1     # 24 gun, n=200   (TD kabulu, MeanTime vs Clock-TD)
+#   sbatch Run_istanbul.sb s11b2     # Theta sinir analizi, 28 ornek
+#   sbatch Run_istanbul.sb s11a      # olcek tablosu n=20..300 (en uzunu)
+# Cekirdek sayisi -c ile degisir (ornek: sbatch -c 32 Run_istanbul.sb s11b1).
+# Kural: karsilastirilacak butun koşular AYNI -c degeriyle yapilir.
+# ----------------------------------------------------------------------------
+set -e
+ASAMA=${1:-s11b1}
+case "$ASAMA" in
+  s11b1) CIKTI=results_supp_osm_multiday_24days.csv ;;
+  s11b2) CIKTI=results_supp_boundary_regression.csv ;;
+  s11a)  CIKTI=results_supp_osm_istanbul.csv ;;
+  *) echo "HATA: asama s11b1|s11b2|s11a olmali"; exit 1 ;;
+esac
+source <PROJECT_DIR>/slurm/ortam_uhem.sh
+is_hazirla "$ASAMA" "$CIKTI"
+echo ">> python3 td_rr_v2_q1_experiments.py --stage $ASAMA --workers $W"
+python3 -u td_rr_v2_q1_experiments.py --stage "$ASAMA" --workers "$W"
+echo ">> Uretilen dosyalar:"; ls -la *.csv || true
+echo ">> Verim: seff $SLURM_JOB_ID"

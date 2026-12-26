@@ -1,0 +1,30 @@
+#!/bin/bash
+# [SANITIZED SLURM TEMPLATE — replace <ACCOUNT>, <PARTITION>, <PROJECT_DIR>, <VENV_DIR>]
+#SBATCH -A <ACCOUNT>
+#SBATCH -p <PARTITION>
+#SBATCH -J tdtsp_duman
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 4
+#SBATCH --mem=8G
+#SBATCH --time=00:30:00
+#SBATCH --output=logs/%x_%j.out
+# ----------------------------------------------------------------------------
+# Duman testi (birkac dakika): kuyruk calisiyor mu, numba derleniyor mu,
+# Istanbul yol agi ve IBB hizlari yukleniyor mu? Deney sonucu uretmez.
+#   cd <PROJECT_DIR> && sbatch Run_duman.sb
+# ----------------------------------------------------------------------------
+source <PROJECT_DIR>/slurm/ortam_uhem.sh
+set -e
+is_hazirla duman DUMAN_OK
+python3 - <<'PY'
+import time
+t=time.time()
+import td_rr_v2_q1_experiments as q
+q.warmup_all_numba(); print(f"numba derleme: {time.time()-t:.1f} sn", flush=True)
+import td_rr_v2_q1_roadnet as r
+t=time.time(); osm=r.load_istanbul_osm_roadnet(); print(f"OSM Istanbul yuklendi: {time.time()-t:.1f} sn", flush=True)
+t=time.time(); ibb=r.load_ibb_two_months(); print(f"IBB hizlari yuklendi: {time.time()-t:.1f} sn", flush=True)
+print("DUMAN TESTI BASARILI")
+PY
+touch DUMAN_OK

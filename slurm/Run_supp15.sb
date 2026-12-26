@@ -1,0 +1,35 @@
+#!/bin/bash
+# [SANITIZED SLURM TEMPLATE — replace <ACCOUNT>, <PARTITION>, <PROJECT_DIR>, <VENV_DIR>]
+#SBATCH -A <ACCOUNT>
+#SBATCH -p <PARTITION>
+#SBATCH -J tdtsp_s1s5
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 64
+#SBATCH --mem=64G
+#SBATCH --time=03:00:00
+#SBATCH --output=logs/%x_%j.out
+# ----------------------------------------------------------------------------
+# S1-S5'i recovered full S1-S8 td_rr_v2_supp.py (7 Dec 2026) yeniden uretir.
+# Dondurulmus td_rr_v2.py ve digerleri degismez; yalniz supp dosyasi code/'ten gelir.
+# S2-S5, UHeM'deki dev/test/alpha ham sonuclarini (calisma/tam_c64) kullanir;
+# boylece karsilastirmalar ayni makinede kalir.
+#   cd <PROJECT_DIR> && sbatch Run_supp15.sb
+# ----------------------------------------------------------------------------
+set -e
+SUPP_SHA=715ae0fd14cc2c2fff32b797ebbe0f6db69d6ab90776bd2fb16bdcac28ab8edb
+source <PROJECT_DIR>/slurm/ortam_uhem.sh
+TAM=$UHEM_DIR/calisma/tam_c64
+for f in results_dev_raw.csv results_test_raw.csv results_alpha_tests.csv; do
+  [ -f "$TAM/$f" ] || { echo "HATA: $TAM/$f yok (once Run_tam.sb)"; exit 1; }
+done
+echo "$SUPP_SHA  $UHEM_DIR/code/td_rr_v2_supp.py" | sha256sum -c - || { echo "HATA: code/td_rr_v2_supp.py expected SHA-256 mismatch"; exit 1; }
+is_hazirla supp15 results_supp_h5_trend.csv
+cp $UHEM_DIR/code/td_rr_v2_supp.py .
+cp $UHEM_DIR/code/tuned_params.json .
+cp $TAM/results_dev_raw.csv $TAM/results_test_raw.csv $TAM/results_alpha_tests.csv .
+echo "supp SHA: $(sha256sum td_rr_v2_supp.py)" | tee -a donanim.txt
+echo ">> python3 td_rr_v2_supp.py --only s1,s2,s3,s4,s5 --rerun --workers $W"
+python3 -u td_rr_v2_supp.py --only s1,s2,s3,s4,s5 --rerun --workers "$W"
+echo ">> Uretilen dosyalar:"; ls -la results_supp_*.csv || true
+echo "BITTI $(date -Is)   verim: seff $SLURM_JOB_ID"

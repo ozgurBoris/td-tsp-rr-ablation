@@ -1,0 +1,39 @@
+#!/bin/bash
+# [SANITIZED SLURM TEMPLATE — replace <ACCOUNT>, <PARTITION>, <PROJECT_DIR>, <VENV_DIR>]
+#SBATCH -A <ACCOUNT>
+#SBATCH -p <PARTITION>
+#SBATCH -J tdtsp_hepsi
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 64
+#SBATCH --mem=200G
+#SBATCH --time=10:00:00
+#SBATCH --output=logs/%x_%j.out
+# ----------------------------------------------------------------------------
+# Butun asamalar TEK isde, TEK dugumde, sirayla (ayni islemci = karsilastirilabilir).
+# <PARTITION> dugumu butun olarak veriliyor (64 cekirdek); GPU kullanilmiyor. 2.0 kat cpu-saat.
+#   sbatch Run_hepsi.sb                    # s11b1 s11b2 la
+#   sbatch Run_hepsi.sb s11b1 s11b2 la s11a  # olcek tablosu da
+# Biten asama atlanir (SKIP); is yarida kalirsa ayni komutla yeniden ver.
+# ----------------------------------------------------------------------------
+ASAMALAR=${*:-"s11b1 s11b2 la"}
+source <PROJECT_DIR>/slurm/ortam_uhem.sh
+echo "Asamalar: $ASAMALAR   dugum: $(hostname)   $(date -Is)"
+for A in $ASAMALAR; do
+  (
+    set -e
+    case "$A" in
+      s11b1) is_hazirla s11b1 results_supp_osm_multiday_24days.csv
+             python3 -u td_rr_v2_q1_experiments.py --stage s11b1 --workers "$W" ;;
+      s11b2) is_hazirla s11b2 results_supp_boundary_regression.csv
+             python3 -u td_rr_v2_q1_experiments.py --stage s11b2 --workers "$W" ;;
+      s11a)  is_hazirla s11a results_supp_osm_istanbul.csv
+             python3 -u td_rr_v2_q1_experiments.py --stage s11a --workers "$W" ;;
+      la)    is_hazirla la results_la_stress_summary.csv
+             python3 -u td_rr_v2_la_out_of_sample.py --osm-zip $UHEM_DIR/data/socal_roads_only.zip --workers "$W" ;;
+      *) echo "HATA: bilinmeyen asama $A"; exit 1 ;;
+    esac
+  ) > >(tee "$UHEM_DIR/logs/hepsi_${SLURM_JOB_ID}_${A}.log") 2>&1
+  echo "$(date '+%F %T') $A bitti (cikis kodu $?)"
+done
+echo "BITTI $(date -Is)   verim icin: seff $SLURM_JOB_ID"

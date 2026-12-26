@@ -1,0 +1,2 @@
+suite,n_cells,pearson_r_theta_glob,pearson_p_theta_glob,spearman_r_theta_glob,spearman_p_theta_glob,frozen_ols_rmse_oos_glob_pct,frozen_ols_r2_oos_glob,frozen_ols_rmse_oos_loc_secondary_pct,frozen_ols_r2_oos_loc_secondary
+LA-B_9cells_only,9,0.0913,0.8152620984488075,0.4,0.286105101908313,1.7499,-28.938,1.591,-23.7477

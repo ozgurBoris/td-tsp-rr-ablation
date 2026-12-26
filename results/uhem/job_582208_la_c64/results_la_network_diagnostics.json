@@ -1,0 +1,21 @@
+{
+  "n_scc_nodes": 552810,
+  "n_scc_edges": 1115009,
+  "d_max_snap_m": 1000.0,
+  "n_sensors_total": 207,
+  "n_sensors_unique_osm_nodes": 207,
+  "sensor_snap_median_m": 14.54,
+  "sensor_snap_max_m": 182.74,
+  "all_edges_to_sensor_median_m": 2255.23,
+  "all_edges_to_sensor_iqr_m": 3290.04,
+  "corridor_edges_to_sensor_median_m": 2139.65,
+  "assigned_edges_count": 40912,
+  "assigned_edges_pct": 3.67,
+  "assigned_edges_median_dist_m": 417.75,
+  "assigned_edges_p90_dist_m": 883.64,
+  "osm_zip_filename": "socal_roads_only.zip",
+  "osm_zip_size_bytes": 261784343,
+  "osm_zip_mtime_utc": "2026-12-05T09:26:57Z",
+  "osm_zip_sha256": "E3A510505D171B7B2DD5692653B048EDBEF4FDB1C807D57A22B35B32565E73F8",
+  "la_osm200_path_len_sensor_assigned_pct": 94.99
+}

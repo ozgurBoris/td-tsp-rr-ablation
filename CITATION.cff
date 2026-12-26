@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite this repository and the associated paper."
+title: "Limits of Ruin & Recreate components in the time-dependent travelling salesman problem: an experimental analysis on synthetic, standard and two real urban road networks"
+type: software
+authors:
+  - family-names: "Ağbay"
+    given-names: "Özgür Barış"
+    orcid: "https://orcid.org/0009-0003-1476-9785"
+    affiliation: "Akdeniz University, Department of Management Information Systems"
+    email: "barisagbay52@gmail.com"
+  - family-names: "Çevik"
+    given-names: "Kerim Kürşat"
+    orcid: "https://orcid.org/0000-0002-2921-506X"
+    affiliation: "Akdeniz University, Department of Management Information Systems"
+version: "1.0.0-draft"
+date-released: "2026-12-26"
+license:
+  - MIT
+  - CC-BY-4.0
+# Note: Zenodo archival DOI (v1.0.0) and repository-code URL will be added immediately prior to journal submission.
+identifiers:
+  - type: doi
+    value: "10.17605/OSF.IO/RXSP8"
+    description: "OSF preregistration for Los Angeles out-of-sample validation"
+keywords:
+  - time-dependent travelling salesman problem
+  - Ruin & Recreate
+  - ablation analysis
+  - FIFO travel time
+  - urban road networks
+  - preregistered experiment
