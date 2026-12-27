@@ -7,17 +7,17 @@ authors:
     given-names: "Özgür Barış"
     orcid: "https://orcid.org/0009-0003-1476-9785"
     affiliation: "Akdeniz University, Department of Management Information Systems"
-    email: "barisagbay52@gmail.com"
+    email: "ozgurbarisagbay@gmail.com"
   - family-names: "Çevik"
     given-names: "Kerim Kürşat"
     orcid: "https://orcid.org/0000-0002-2921-506X"
     affiliation: "Akdeniz University, Department of Management Information Systems"
-version: "1.0.0-draft"
-date-released: "2026-12-26"
+version: "1.0.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/ozgurBoris/td-tsp-rr-ablation"
 license:
   - MIT
   - CC-BY-4.0
-# Note: Zenodo archival DOI (v1.0.0) and repository-code URL will be added immediately prior to journal submission.
 identifiers:
   - type: doi
     value: "10.17605/OSF.IO/RXSP8"

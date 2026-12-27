@@ -1,17 +1,17 @@
 # Limits of Ruin & Recreate components in the time-dependent travelling salesman problem: an experimental analysis on synthetic, standard and two real urban road networks
 
-> **DRAFT REPOSITORY — READY FOR ADVISOR REVIEW BEFORE PUBLISHING.**  
-> A permanent Zenodo archival DOI (`v1.0.0`) will be minted immediately prior to journal submission. Because *Journal of Heuristics* uses single-anonymous peer review (`https://link.springer.com/journal/10732/ethics-and-disclosures`), the frozen SHA-256-locked preregistration protocols are preserved verbatim without modification.
+> **Reproducibility & Peer-Review Note:** Because *Journal of Heuristics* uses single-anonymous peer review, the frozen SHA-256-locked preregistration protocols (`preregistration/`) and solver source files (`code/`) are preserved verbatim without modification.
 
 This repository contains the frozen solver code, preregistration protocols, sanitized HPC SLURM job templates, primary computational results from the National Center for High Performance Computing of Türkiye (**ITU UHeM**), cross-machine replication outputs, and reproduction scripts for:
 
 > **Limits of Ruin & Recreate components in the time-dependent travelling salesman problem: an experimental analysis on synthetic, standard and two real urban road networks**  
 > Özgür Barış Ağbay\* (ORCID: `0009-0003-1476-9785`), Kerim Kürşat Çevik (ORCID: `0000-0002-2921-506X`)  
 > Department of Management Information Systems, Akdeniz University, Antalya, Türkiye  
-> \*Corresponding author: `barisagbay52@gmail.com`
+> \*Corresponding author: `ozgurbarisagbay@gmail.com`
 
+- **GitHub Repository:** [https://github.com/ozgurBoris/td-tsp-rr-ablation](https://github.com/ozgurBoris/td-tsp-rr-ablation)
 - **OSF Out-of-Sample Preregistration (Los Angeles / METR-LA):** [https://doi.org/10.17605/OSF.IO/RXSP8](https://doi.org/10.17605/OSF.IO/RXSP8) (registered 28 November 2026 prior to processing the road archive or running any LA experiment)
-- **Zenodo Archive DOI:** *To be minted upon submission (`v1.0.0`)*
+- **Zenodo Archival Release:** `v1.0.0` (DOI archived via GitHub–Zenodo integration)
 
 ---
 
@@ -42,12 +42,12 @@ This repository contains the frozen solver code, preregistration protocols, sani
 │   ├── replication_workstation_i7/     # Secondary hardware check (Intel Core i7-14650HX, Appendix A only)
 │   └── replication_cloud_e5/           # Secondary hardware check (2-core Intel Xeon E5-2680 v4, Appendix A only)
 ├── scripts/
-│   ├── build_supplementary_en.py       # Regenerates English Supplementary Material (Tables B1–B6)
+│   ├── build_supplementary_en.py       # Regenerates English Online Resource 1 (ESM_1, Tables B1–B6)
 │   ├── build_appendix_b.py             # Regenerates Turkish Appendix B archive (Tables B1–B5)
 │   └── build_figures.py                # Regenerates Figs. 1–4 (PNG/PDF/SVG) & captions into generated_figures/
 ├── SHA256SUMS.txt                      # SHA-256 checksums of frozen code and preregistration files
 ├── requirements.txt                    # Exact pinned Python package versions
-├── CITATION.cff                        # Valid CFF 1.2.0 citation metadata (draft)
+├── CITATION.cff                        # Valid CFF 1.2.0 citation metadata (v1.0.0)
 └── LICENSE                             # MIT (code) / CC-BY-4.0 (results & documentation)
 ```
 
@@ -65,7 +65,7 @@ To preserve exact byte-level provenance of the frozen CSV outputs, raw CSV files
 
 ## Primary Computational Environment (ITU UHeM)
 
-All main-text tables, Supplementary Material (Appendix B, Tables B1–B6), and data-driven figures are generated exclusively from `results/uhem/`:
+All main-text tables, Online Resource 1 (`ESM_1.pdf`, Tables B1–B6), and data-driven figures are generated exclusively from `results/uhem/`:
 
 - **Cluster:** ITU UHeM Altay full nodes (2 × Intel Xeon Platinum 8362, 64 physical cores, 503 GB RAM; Grant No. `016482023`).
 - **Software stack (recorded in each `donanim.txt`):** Python `3.11.6`, NumPy `2.4.6`, SciPy `1.17.1`, Numba `0.68.1`, Pandas `3.1.2`.
@@ -90,9 +90,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Regenerate Supplementary Material (Appendix B, Tables B1–B6) and Figures 1–4 directly from `results/uhem/`
+### 3. Regenerate Online Resource 1 (ESM_1, Tables B1–B6) and Figures 1–4 directly from `results/uhem/`
 ```bash
-python scripts/build_supplementary_en.py  # writes generated_appendix_b/Supplementary_Material_Appendix_B.{docx,md}
+python scripts/build_supplementary_en.py  # writes generated_appendix_b/ESM_1.{docx,md}
 python scripts/build_figures.py           # writes generated_figures/Fig1..Fig4.{png,pdf,svg} + Sekil_Altyazilari.md
 ```
 

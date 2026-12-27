@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Generates the English Supplementary Material (Appendix B, Tables B1–B6)
-exclusively from official ITU UHeM Altay CSV outputs (Jobs 582208 & 582230).
-Outputs both a formatted Word document (Supplementary_Material_Appendix_B.docx)
-with light-grey headers / black text (zero hidden-text risk) and a clean
-Markdown mirror (Supplementary_Material_Appendix_B.md).
+Generates Online Resource 1 (ESM_1, Tables B1–B6) exclusively from official
+ITU UHeM Altay CSV outputs (Jobs 582208 & 582230) for submission to the
+Journal of Heuristics.
+Outputs both a formatted Word document (ESM_1.docx, ready for PDF export as
+ESM_1.pdf) with light-grey headers / black text and a clean Markdown mirror
+(ESM_1.md).
 """
 import csv
 import math
@@ -24,8 +25,8 @@ UHEM_DIR = os.path.join(REPO_ROOT, "results", "uhem")
 OUT_DIR = os.path.join(REPO_ROOT, "generated_appendix_b")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-OUT_DOCX = os.path.join(OUT_DIR, "Supplementary_Material_Appendix_B.docx")
-OUT_MD = os.path.join(OUT_DIR, "Supplementary_Material_Appendix_B.md")
+OUT_DOCX = os.path.join(OUT_DIR, "ESM_1.docx")
+OUT_MD = os.path.join(OUT_DIR, "ESM_1.md")
 
 MAPS_9 = ["eil51", "berlin52", "kroA100", "ch150", "a280", "lin318", "pcb442", "rat575", "pr1002"]
 MAP_STAGE = {m: ("Dev" if i < 6 else "Test") for i, m in enumerate(MAPS_9)}
@@ -225,14 +226,22 @@ def main():
     sec.left_margin = Inches(0.45)
     sec.right_margin = Inches(0.45)
 
-    title_str = "Supplementary Material (Appendix B): Complete Primary ITU UHeM Numerical Tables"
-    sub_paper = (
-        "Accompanying: Limits of Ruin & Recreate components in the time-dependent travelling salesman problem: "
-        "an experimental analysis on synthetic, standard and two real urban road networks — "
-        "Özgür Barış Ağbay*, Kerim Kürşat Çevik (Akdeniz University)"
+    title_str = "Online Resource 1: Complete Primary ITU UHeM Numerical Tables (Tables B1–B6)"
+    journal_line = "Journal: Journal of Heuristics"
+    article_line = (
+        "Article title: Limits of Ruin & Recreate components in the time-dependent travelling salesman problem: "
+        "an experimental analysis on synthetic, standard and two real urban road networks"
+    )
+    authors_line = (
+        "Authors: Özgür Barış Ağbay* (ORCID: 0009-0003-1476-9785), "
+        "Kerim Kürşat Çevik (ORCID: 0000-0002-2921-506X)"
+    )
+    affil_line = (
+        "Affiliation: Department of Management Information Systems, Akdeniz University, Antalya, Türkiye  |  "
+        "*Corresponding author: Özgür Barış Ağbay (e-mail: ozgurbarisagbay@gmail.com)"
     )
     intro_str = (
-        "Data provenance: Every value in Tables B1–B6 is computed directly from the official ITU UHeM Altay cluster CSV outputs "
+        "Data provenance: Every value in Online Resource 1 (Tables B1–B6) is computed directly from the official ITU UHeM Altay cluster CSV outputs "
         "(Job 582230: tam_c64; Job 582208: la_c64 and s11b1_c64; 2 × Intel Xeon Platinum 8362, 64 cores, Python 3.11.6, Numba 0.68.1, "
         "SciPy 1.17.1; Grant No. 016482023). Secondary hardware replications (local i7 workstation and cloud server) are omitted here "
         "and summarized separately in Appendix A of the main manuscript. Raw CSV files retain original Turkish operator codes "
@@ -241,17 +250,30 @@ def main():
 
     pt = doc.add_paragraph()
     pt.paragraph_format.space_before = Pt(0); pt.paragraph_format.space_after = Pt(2)
-    rt = pt.add_run(title_str); rt.bold = True; rt.font.size = Pt(13.5); rt.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
+    rt = pt.add_run(title_str); rt.bold = True; rt.font.size = Pt(13.0); rt.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
 
-    pp = doc.add_paragraph()
-    pp.paragraph_format.space_before = Pt(0); pp.paragraph_format.space_after = Pt(3)
-    rp = pp.add_run(sub_paper); rp.italic = True; rp.font.size = Pt(8.8); rp.font.color.rgb = RGBColor(0x33, 0x41, 0x55)
+    for meta_txt, is_bold in (
+        (journal_line, True),
+        (article_line, False),
+        (authors_line, False),
+        (affil_line, False),
+    ):
+        pm = doc.add_paragraph()
+        pm.paragraph_format.space_before = Pt(0); pm.paragraph_format.space_after = Pt(1.5)
+        rm = pm.add_run(meta_txt)
+        rm.bold = is_bold
+        rm.font.size = Pt(8.5)
+        rm.font.color.rgb = RGBColor(0x1E, 0x29, 0x3B)
 
     ps = doc.add_paragraph()
-    ps.paragraph_format.space_before = Pt(0); ps.paragraph_format.space_after = Pt(6)
-    rs = ps.add_run(intro_str); rs.font.size = Pt(8.3); rs.font.color.rgb = RGBColor(0x33, 0x41, 0x55)
+    ps.paragraph_format.space_before = Pt(3); ps.paragraph_format.space_after = Pt(5)
+    rs = ps.add_run(intro_str); rs.font.size = Pt(8.0); rs.font.color.rgb = RGBColor(0x33, 0x41, 0x55)
 
-    md_parts = [f"# {title_str}\n", f"*{sub_paper}*\n", f"> {intro_str}\n"]
+    md_parts = [
+        f"# {title_str}\n",
+        f"**{journal_line}**  \n{article_line}  \n{authors_line}  \n{affil_line}\n",
+        f"> {intro_str}\n",
+    ]
 
     def emit_section(heading, subtitle, headers, rows, note_text, col_aligns, font_size, bold_last_row=False):
         add_heading_block(doc, heading, subtitle)
