@@ -1,5 +1,7 @@
 # Limits of Ruin & Recreate components in the time-dependent travelling salesman problem: an experimental analysis on synthetic, standard and two real urban road networks
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25683532.svg)](https://doi.org/10.5281/zenodo.25683532)
+
 > **Reproducibility & Peer-Review Note:** Because *Journal of Heuristics* uses single-anonymous peer review, the frozen SHA-256-locked preregistration protocols (`preregistration/`) and solver source files (`code/`) are preserved verbatim without modification.
 
 This repository contains the frozen solver code, preregistration protocols, sanitized HPC SLURM job templates, primary computational results from the National Center for High Performance Computing of Türkiye (**ITU UHeM**), cross-machine replication outputs, and reproduction scripts for:
@@ -11,7 +13,7 @@ This repository contains the frozen solver code, preregistration protocols, sani
 
 - **GitHub Repository:** [https://github.com/ozgurBoris/td-tsp-rr-ablation](https://github.com/ozgurBoris/td-tsp-rr-ablation)
 - **OSF Out-of-Sample Preregistration (Los Angeles / METR-LA):** [https://doi.org/10.17605/OSF.IO/RXSP8](https://doi.org/10.17605/OSF.IO/RXSP8) (registered 28 November 2026 prior to processing the road archive or running any LA experiment)
-- **Zenodo Archival Release:** `v1.0.0` (DOI archived via GitHub–Zenodo integration)
+- **Zenodo Archival Release (`v1.0.0`):** [https://doi.org/10.5281/zenodo.25683532](https://doi.org/10.5281/zenodo.25683532)
 
 ---
 

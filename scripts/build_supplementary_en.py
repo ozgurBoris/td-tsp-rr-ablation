@@ -238,7 +238,8 @@ def main():
     )
     affil_line = (
         "Affiliation: Department of Management Information Systems, Akdeniz University, Antalya, Türkiye  |  "
-        "*Corresponding author: Özgür Barış Ağbay (e-mail: ozgurbarisagbay@gmail.com)"
+        "*Corresponding author: Özgür Barış Ağbay (e-mail: ozgurbarisagbay@gmail.com)  |  "
+        "Repository DOI: https://doi.org/10.5281/zenodo.25683532"
     )
     intro_str = (
         "Data provenance: Every value in Online Resource 1 (Tables B1–B6) is computed directly from the official ITU UHeM Altay cluster CSV outputs "
